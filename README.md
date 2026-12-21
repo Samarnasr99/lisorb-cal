@@ -1,41 +1,20 @@
-# LiSorb-Cal — calibrated property predictor for lithium-selective sorbents
+# LiSorb-Cal R2
 
-Streamlit application accompanying the manuscript *"Transferability of literature-trained machine-learning models for lithium-selective sorbents: publication-grouped nested validation and one-point calibration"*.
+[Open the public application](https://lisorb-cal-pnjgfhch2bxhwqsfnifhu8.streamlit.app/)
 
-It predicts 19 properties of lithium-selective sorbents (spinel Mn-oxide and Ti-oxide ion sieves, Li/Al layered double hydroxides) from material, feed and operating descriptors. The models are the deployed stacked ensembles refitted on the whole database (7,946 experiments from 450 publications). Every reliability statement in the app comes from the nested, publication-grouped evaluation of the paper, i.e. from publications the model had never seen.
+A research tool for comparing lithium sorbent measurements and estimating outcomes under specified conditions. The R2 release fits the R1 analysis cohorts. The 19 outcomes have 13,474 memberships across 6,402 distinct source rows. The uptake cohort contains 4,254 pooled records from 397 publications.
 
-## Pages
+## Reading the results
 
-| Page | What it shows |
-|---|---|
-| Predict | All 12 main (or 19) properties with 90% empirical intervals and a reliability label based on the R² on unseen publications |
-| Calibrate with your data | Enter one or more measured values; the app estimates your study's offset with Eq. (1) of the paper and corrects the predictions; a measured capacity also calibrates kinetic qe and Langmuir qmax |
-| What-if curves | Prediction along one varied condition (C₀, dose, contact time, pH, temperature) within the literature range |
-| Why this prediction | Largest input contributions (LightGBM component, or exact SHAP of the whole ensemble) |
-| Applicability domain | Distance to the five nearest training experiments, leverage, and the input placed on the Williams plot of the literature rows |
-| Literature neighbours | The ten most similar published experiments, with publication and DOI |
-| Batch | Predict (and calibrate by `material_id`) a whole CSV file |
-| How good is the model? | Parity plots, random split versus unseen publications, with your own measurement before and after calibration |
-| About the models | Rows, publications, R² (random and unseen), offset share and λ for every property |
+* **Matched brines** shows observed uptake and predictions made with the publication held out. The screen has 31 distinct records in eight sets. Check pretreatment, pH history, operating conditions and mass basis before comparing materials.
+* **Held-out studies** shows the R1 grouped evaluation. For 303 eligible publications, mean publication-level absolute error in mg/g was 9.13 for reusing one measurement, 7.14 for a calibrated forest and 7.11 for a calibrated ensemble. In the lake-brine batch subset the gain over reusing a measurement remained uncertain.
+* **Estimate** uses models refitted to the entire eligible cohort for the selected outcome. Save one measured reference at its own conditions before entering a new series under the same protocol. A shared correction preserves material order. Reset the reference when changing protocols.
+* **Model record** gives the model checksum, weights and correction parameters. The app does not provide individual prediction intervals or cross-property calibration. Use direct testing to select sorbents and assess column breakthrough.
 
-## Run locally
+## Running the app
 
-```bash
-pip install -r requirements.txt
-streamlit run app.py
-```
+Use Python 3.12 in an isolated environment. Install dependencies with `python -m pip install -r requirements.txt` and run `python -m streamlit run app.py`. The 23 binary segments in `payload/` concatenate in numerical order to the original standalone HTML. The app verifies its SHA-256 against `release.sha256` before rendering. The browser verifies the selected model. No external model service is required.
 
-Python 3.11–3.13. The model bundles in `models/` (about 300 MB) are loaded once and cached.
+For a numerical check, select E213 low Fe. Row 970 has measured uptake 31.00 mg/g, an R1 held-out ensemble estimate of 22.32 and an R2 full-data estimate of 23.46. Only the held-out prediction measures transfer.
 
-## Deploy (free)
-
-**Streamlit Community Cloud.** Push this folder to a public GitHub repository (keep `app.py`, `build_features.py`, `li_features.py`, `requirements.txt` and `models/` at the root; the largest model file is about 76 MB, below GitHub's 100 MB per-file limit). At https://share.streamlit.io choose *New app*, select the repository and `app.py`, set Python 3.12 under *Advanced settings*, and deploy. Put the resulting URL in the Data availability statement of the paper.
-
-**Hugging Face Spaces** is an alternative: create a Space with the Streamlit SDK and upload the same files (Git LFS for `models/`).
-
-## Files
-
-* `models/<target>.joblib` — deployed ensemble, feature list, vocabulary, interval half-widths, λ and μ̂ for Eq. (1), applicability-domain reference
-* `models/diagnostics/<target>.npz` — nested and random-split predictions and Williams-plot coordinates used by the parity and applicability pages
-* `models/deploy_manifest.json` — SHA-256 hashes and stacking weights of the deployed models
-* `models/cross_calibration.json` — gains for calibration across properties
+[Pre-R2 version](https://github.com/Samarnasr99/lisorb-cal/tree/508af76297fe0a8ca3ccc0b87b0c4f9c92154154) · [Backup branch](https://github.com/Samarnasr99/lisorb-cal/tree/backup/pre-r2-508af76)
