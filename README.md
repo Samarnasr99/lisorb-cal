@@ -13,7 +13,7 @@ A research tool for comparing lithium sorbent measurements and estimating outcom
 
 ## Running the app
 
-Use Python 3.12 in an isolated environment. Install dependencies with `python -m pip install -r requirements.txt` and run `python -m streamlit run app.py`. The 23 binary segments in `payload/` concatenate in numerical order to the original standalone HTML. The app verifies its SHA-256 against `release.sha256` before rendering. The browser verifies the selected model. No external model service is required.
+Use Python 3.12 in an isolated environment. Install dependencies with `python -m pip install -r requirements.txt` and run `python -m streamlit run app.py`. The 23 binary segments in `static/` concatenate in numerical order to the original standalone HTML. The loader requests the static files in parallel. An immutable mirror of the same files on GitHub serves as a fallback if a request fails. No user inputs are sent to the mirror. The browser verifies the reassembled SHA-256 against `release.sha256` before rendering. The browser verifies the selected model. No external model service is required.
 
 For a numerical check, select E213 low Fe. Row 970 has measured uptake 31.00 mg/g, an R1 held-out ensemble estimate of 22.32 and an R2 full-data estimate of 23.46. Only the held-out prediction measures transfer.
 
