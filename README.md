@@ -16,14 +16,12 @@ LiSorb-Cal estimates what a lithium sorbent will do in a given water and shows h
 
 The model does not reliably order similar sorbents and should not be used to design columns. Test the final candidates side by side in your own water.
 
-## R2.1 full rerun
+## R2.1 | Common lithium bounds
 
-All 22 Table S23 groups are shown under **How accurate is it?** for lithium uptake. Record MAE weights each observation equally. Publication MAE gives each publication equal weight. The prediction panel shows the latter for the relevant validation subgroup. Values describe historical prediction errors across held-out publications.
+Figure 5b–c and SI Table S36 apply the same bounds to all four uptake methods. Across 303 publications the mean publication MAE was 8.33 mg/g without a measurement, 8.69 for reuse, 7.09 for the calibrated forest and 6.98 for the calibrated ensemble. The forest value is rounded from 7.094834746. The primary gain over reuse in lake-brine batch tests was 0.55 mg/g (95% interval 0.06 to 1.02). After excluding 23 flagged records and refitting, the gain was 0.31 (−0.17 to 0.78). The deployed models retain the original training cohort.
 
-The 383 batch observations on other real feeds include 197 produced-water observations and 31 other process or waste-water observations. The cohort includes 1,417 batch observations without an equilibrium classification. Table S27 limits direct reuse to the available supply. Table S36 additionally excludes 23 inventory flags and applies common bounds in its bounded refit comparison. The public predictors retain the primary fitted models. All 19 model binaries matched the rerun. No public user input is needed for these summaries.
+The subgroup display follows all 22 rows in Table S23. The prediction panel reports publication-weighted validation errors. The 19 predictors are unchanged.
 
-## Run and verify
+Install requirements.txt and run streamlit run app.py. Offline use requires concatenating static/app-XX.bin in numerical order. Check the result against release.sha256. The online loader verifies individual segments and the assembled file.
 
-Use Python 3.12 and install requirements.txt in a separate environment. Run `streamlit run app.py`. To open offline, concatenate the 23 static/app-XX.bin segments in ascending order as LiSorb-Cal.html and compare the SHA-256 digest to release.sha256. The online loader verifies each segment and the assembled document. Its fallback is pinned to the corresponding Git commit.
-
-The prior evidence review snapshot is preserved at commit 4c7c62eff197f725416204272e262fbe4bd9b7b5.
+Previous release: 566f53f6662eae21577c55cf7afb24bd0086db92
