@@ -1,18 +1,25 @@
-# LiSorb-Cal R2.1
+# LiSorb-Cal
 
-[Open the public application](https://lisorb-cal-pnjgfhch2bxhwqsfnifhu8.streamlit.app/)
+[Open the application](https://lisorb-cal-pnjgfhch2bxhwqsfnifhu8.streamlit.app/)
 
-A research tool for comparing lithium sorbent measurements and estimating outcomes under specified conditions. The R2.1 release fits the R1.1 analysis cohorts. The 19 outcomes have 13,462 memberships across 6,399 distinct source rows. The uptake cohort contains 4,251 pooled records from 396 publications.
+LiSorb-Cal estimates what a lithium sorbent will do in a given water and shows how far the estimate can be trusted. It uses models built from 7,946 literature records in 450 publications and covers 19 properties. Lithium uptake is the best supported one, with 4,251 records from 396 publications.
 
-## Reading the results
+## Pages
 
-* **Matched brines** shows observed uptake and predictions made with the publication held out. The screen has 25 distinct records in five sets. Check pretreatment, pH history, operating conditions and mass basis before comparing materials.
-* **Held-out studies** shows the R1.1 grouped evaluation. For 303 eligible publications, calibration improved mean publication MAE by 2.00 mg/g relative to direct reuse. The exploratory lake batch estimate was 0.77 mg/g. Comparisons restricted to the same named feed and material remain uncertain.
-* **Estimate** uses models refitted to the entire eligible cohort for the selected outcome. Save one measured reference at its own conditions before entering a new series under the same protocol. A shared correction preserves material order. Reset the reference when changing protocols.
-* **Model record** gives the model checksum, weights and correction parameters. The app does not provide individual prediction intervals or cross-property calibration. Use direct testing to select sorbents and assess column breakthrough.
+* **Predict** takes the water, the test and the sorbent, and returns the prediction, the lithium available in the batch and a reliability label. One measured value from your own test can be saved to correct the model.
+* **Compare two sorbents** shows two sorbents in the same water and says when the difference is too small to call.
+* **Same-brine tests** shows the 25 published measurements that can be compared under the same conditions, with predictions made without the study shown.
+* **How accurate is it?** gives the errors on publications the model had never seen, by water, test and sorbent family.
+* **Guide** explains the steps, the limits and the terms.
 
-## Source review
+## Limits
 
-Workbook V13.6 corrects active doses, resolves hourly rate bases and retains source conflicts as documented exclusions. The earlier version remains at commit 32afbb5e6dcba2f3c44e02fe14ce9dcafa62c811.
+The model does not reliably order similar sorbents and should not be used to design columns. Test the final candidates side by side in your own water.
 
-Run with Python 3.12 and the listed dependencies using `streamlit run app.py` from the repository root. Include the static directory and Streamlit configuration. The loader checks the combined SHA-256 before rendering.
+## Update the live application
+
+1. Upload every file and folder of this package to the `main` branch, keeping the `static` and `.streamlit` folders.
+2. Delete the old `static/r21-*.bin` files.
+3. Streamlit restarts by itself within a few minutes.
+
+To run it on a computer, install the requirements with Python 3.12 and run `streamlit run app.py`. The loader checks the SHA-256 of the application before it opens.
