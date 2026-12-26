@@ -26,8 +26,8 @@ const expected='__HASH__', n=23, statusLine=document.getElementById('status'),
  meter=document.getElementById('meter'),retry=document.getElementById('retry');
 async function part(i){
  const file='app-'+String(i).padStart(2,'0')+'.bin';
- const paths=[new URL('./app/static/'+file,document.baseURI).href,
- 'https://raw.githubusercontent.com/Samarnasr99/lisorb-cal/main/static/'+file];
+ const paths=[new URL('./app/static/'+file+'?release='+expected,document.baseURI).href,
+ 'https://raw.githubusercontent.com/Samarnasr99/lisorb-cal/1c0f5cc98b04329a8bce7fee6637c9d672cf2e4d/static/'+file];
  for(const url of paths){
    const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),30000);
    try{
