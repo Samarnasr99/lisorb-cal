@@ -5,7 +5,7 @@ from streamlit.components.v1 import html
 
 BASE = Path(__file__).resolve().parent
 st.set_page_config(page_title="LiSorb-Cal", layout="wide", initial_sidebar_state="collapsed")
-digest = (BASE / "release.sha256").read_text(encoding="utf-8-sig").split()[0]
+digest = "0377623b58274e2486dc036977dca269e139f051eddf55ab92bb4e0d31f4d163"  # Pinned with the segment hashes for atomic reloads.
 assert len(digest) == 64 and all(c in "0123456789abcdef" for c in digest)
 st.markdown(
     '<style>.block-container{padding:1rem 0 0;max-width:100%}'

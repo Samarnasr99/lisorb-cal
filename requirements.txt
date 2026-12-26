@@ -1,3 +1,3 @@
 streamlit==1.45.1
 pandas==2.3.3
-# R2.1 full rerun release f883476b. Runtime versions unchanged.
+# R2.1 common bounds 0377623b. Runtime versions unchanged.
