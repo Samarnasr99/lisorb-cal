@@ -34,7 +34,7 @@ async function part(i){
      const res=await fetch(url,{signal:controller.signal,referrerPolicy:'no-referrer'});
      if(!res.ok)continue;
      const bytes=new Uint8Array(await res.arrayBuffer());
-     if(bytes.length===(i===22?392222:780000))return bytes;
+     if(bytes.length===(i===22?394375:780000))return bytes;
    }catch(e){}finally{clearTimeout(timer)}
  }
  throw Error('Could not load segment '+(i+1)+'.');

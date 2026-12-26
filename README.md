@@ -23,3 +23,9 @@ The model does not reliably order similar sorbents and should not be used to des
 3. Streamlit restarts by itself within a few minutes.
 
 To run it on a computer, install the requirements with Python 3.12 and run `streamlit run app.py`. The loader checks the SHA-256 of the application before it opens.
+
+## R2.1 evidence review
+
+Samar Nasr Abdeldayem Abdelwadood
+
+The review preserves the fitted parameters and adds a dry-mass label, a supply check for measured references, a reuse comparator, explicit ties and a separate sensitivity analysis. Dose is entered manually. No automatic conversion between composite and active mass is attempted. The sensitivity refit is reported for validation only.
